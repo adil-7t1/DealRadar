@@ -1,48 +1,37 @@
 name: DealRadar Daily Scraper
-
 on:
   schedule:
     - cron: '0 3 * * *'  # 8 AM Pakistan time (UTC+5)
   workflow_dispatch:       # Manual trigger bhi
-
 jobs:
   scrape:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Install dependencies
         run: |
           pip install requests beautifulsoup4 psycopg2-binary pandas
-
       - name: Run KonsaCard Scraper
-        run: python konsacard_scraper.py
+        run: python scrapers/konsacard_scraper.py
         continue-on-error: true
-
       - name: Run ProPakistani Scraper
-        run: python propakistani_scraper.py
+        run: python scrapers/propakistani_scraper.py
         continue-on-error: true
-
       - name: Run WhatsOnSale Scraper
-        run: python whatsonsale_scraper.py
+        run: python scrapers/whatsonsale_scraper.py
         continue-on-error: true
-
       - name: Convert JSON to CSV
-        run: python json_to_csv.py
+        run: python scrapers/json_to_csv.py
         continue-on-error: true
-
       - name: Clean and Merge Data
-        run: python save_clean_csv.py
+        run: python scrapers/save_clean_csv.py
         continue-on-error: true
-
       - name: Upload to Neon DB
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: python upload_to_neon.py
+        run: python scrapers/upload_to_neon.py
