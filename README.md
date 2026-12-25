@@ -1,10 +1,10 @@
-# 🍽️ DealRadar — Restaurant Discount Aggregator
+# 🍽️ DealRadar: Restaurant Discount Aggregator
 
 An AI-powered platform that aggregates **bank card deals and restaurant discounts** from multiple sources into one searchable dashboard, with an AI chatbot (**RadarBot**) that helps users find the best offer for their card.
 
 ## Overview
 
-Bank cardholders miss discounts because offers are scattered across bank and restaurant websites. DealRadar scrapes live offers from **3 sources**, cleans and stores them in a cloud PostgreSQL database, and presents them in an interactive dashboard — so a user can pick their bank/card and instantly see where it saves money.
+Bank cardholders miss discounts because offers are scattered across bank and restaurant websites. DealRadar scrapes live offers from **3 sources**, cleans and stores them in a cloud PostgreSQL database, and presents them in an interactive dashboard, so a user can pick their bank/card and instantly see where it saves money.
 
 ## How It Works
 
